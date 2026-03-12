@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#ffffff" id="themeMetaTag">
+<title>Karo Pitch – Pitch Your Startup to India's Top Investors</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --bg:#ffffff; --bg2:#faf8f5; --bg3:#f3f0ea;
+  --ink:#111118; --muted:#6b6560; --border:#e8e4dc;
+  --card:#ffffff; --shadow:0 2px 20px rgba(17,17,24,0.08);
+  --nav:rgba(255,255,255,0.96); --grid:rgba(17,17,24,0.04);
+  --darkbg:#111118; --darktext:#f5f2eb; --darkmuted:rgba(245,242,235,0.55);
+  --track:#e2ddd5; --ficon:rgba(17,17,24,0.05); --qdark:#111118;
+}
+/* ===== DARK THEME ===== */
+[data-theme="dark"] {
+  --bg:#0f0f14; --bg2:#16161e; --bg3:#1e1e28;
+  --ink:#ede9e0; --muted:#7a7570; --border:#282834;
+  --card:#16161e; --shadow:0 2px 20px rgba(0,0,0,0.35);
+  --nav:rgba(15,15,20,0.96); --grid:rgba(255,255,255,0.025);
+  --darkbg:#0a0a10; --darktext:#ede9e0; --darkmuted:rgba(237,233,224,0.5);
+  --track:#2e2e3c; --ficon:rgba(255,255,255,0.06); --qdark:#0a0a10;
+}
+:root { --or:#ff6b1a; --gold:#f0a500; --grn:#19a05a; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;}
+a{text-decoration:none;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);gap:.8rem;transition:background .35s,border-color .35s;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);flex-shrink:0;transition:color .35s;}
+.logo span{color:var(--or);}
+.ldot{display:inline-block;width:6px;height:6px;background:var(--or);border-radius:50%;margin-left:1px;vertical-align:middle;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+
+/* THEME TOGGLE */
+.tbtn{display:flex;align-items:center;gap:.35rem;padding:.38rem .75rem;background:var(--track);border:none;border-radius:2rem;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s;flex-shrink:0;}
+.ticon{font-size:.82rem;line-height:1;user-select:none;}
+.tlabel{font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.04em;transition:color .35s;}
+.tpill{width:30px;height:17px;background:var(--border);border-radius:2rem;position:relative;flex-shrink:0;transition:background .35s;}
+.tpill::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--or);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+[data-theme="dark"] .tpill{background:rgba(255,107,26,.28);}
+[data-theme="dark"] .tpill::after{transform:translateX(13px);}
+
+.abtn{display:inline-block;padding:.48rem 1.1rem;background:var(--or);color:#fff;border-radius:2rem;font-weight:600;font-size:.82rem;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s;}
+.abtn:active{transform:scale(.95);}
+
+/* HERO */
+.hero{padding:2.8rem 1.25rem 2rem;background:var(--bg);position:relative;overflow:hidden;transition:background .35s;}
+.hblob{position:absolute;top:-80px;right:-80px;width:min(380px,90vw);height:min(380px,90vw);border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.13) 0%,rgba(240,165,0,.07) 50%,transparent 70%);pointer-events:none;animation:fblob 7s ease-in-out infinite;}
+@keyframes fblob{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,15px)}}
+.hgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:55px 55px;transition:background-image .35s;}
+.hcontent{position:relative;z-index:2;max-width:560px;}
+
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.22);color:var(--or);font-size:.68rem;font-weight:700;padding:.28rem .85rem;border-radius:2rem;margin-bottom:1.3rem;letter-spacing:.07em;text-transform:uppercase;animation:fup .5s ease both;}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.95rem,6.5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin-bottom:1.1rem;transition:color .35s;animation:fup .5s .08s ease both;}
+h1 em{font-style:normal;color:var(--or);}
+.hsub{font-size:clamp(.88rem,2.8vw,1rem);color:var(--muted);line-height:1.72;margin-bottom:1.8rem;transition:color .35s;animation:fup .5s .16s ease both;}
+.hbtns{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.2rem;animation:fup .5s .22s ease both;}
+.btnp{display:inline-flex;align-items:center;gap:.35rem;background:var(--or);color:#fff;padding:.72rem 1.45rem;border-radius:2rem;font-weight:600;font-size:.88rem;box-shadow:0 4px 18px rgba(255,107,26,.32);-webkit-tap-highlight-color:transparent;transition:transform .15s;white-space:nowrap;}
+.btnp:active{transform:scale(.96);}
+.btng{display:inline-flex;align-items:center;gap:.35rem;background:transparent;color:var(--ink);padding:.72rem 1.45rem;border-radius:2rem;font-weight:500;font-size:.88rem;border:1.5px solid var(--border);-webkit-tap-highlight-color:transparent;transition:border-color .2s,color .35s;white-space:nowrap;}
+.btng:active{background:var(--bg3);}
+
+.hstats{display:flex;gap:1.5rem;flex-wrap:wrap;padding-top:1.6rem;border-top:1px solid var(--border);transition:border-color .35s;animation:fup .5s .28s ease both;}
+.snum{font-family:'Syne',sans-serif;font-weight:800;font-size:1.55rem;letter-spacing:-.03em;color:var(--ink);transition:color .35s;}
+.snum span{color:var(--or);}
+.slbl{font-size:.72rem;color:var(--muted);margin-top:.1rem;transition:color .35s;}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* PITCH CARD */
+.pcard{margin:1.8rem 1.25rem 0;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.2rem;box-shadow:var(--shadow);transition:background .35s,border-color .35s;}
+.pchead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.pctitle{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--ink);transition:color .35s;}
+.livepill{display:flex;align-items:center;gap:.3rem;background:rgba(25,160,90,.1);color:var(--grn);font-size:.66rem;font-weight:700;padding:.2rem .55rem;border-radius:2rem;letter-spacing:.05em;text-transform:uppercase;}
+.livedot{width:5px;height:5px;background:var(--grn);border-radius:50%;animation:pulse 1.5s infinite;}
+.prows{display:flex;flex-direction:column;gap:.55rem;}
+.pr{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;background:var(--bg2);border-radius:11px;transition:background .35s;}
+.pricon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.prname{font-weight:600;font-size:.8rem;color:var(--ink);transition:color .35s;}
+.prcat{font-size:.7rem;color:var(--muted);transition:color .35s;}
+.prask{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--or);margin-left:auto;flex-shrink:0;}
+
+/* SECTIONS */
+section{padding:3rem 1.25rem;transition:background .35s;}
+.slabel{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:.6rem;}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.55rem,5vw,2.3rem);letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:.8rem;transition:color .35s;}
+.ssub{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.8rem;transition:color .35s;}
+
+/* ABOUT */
+.about{background:var(--bg2);}
+.fgrid{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.5rem;}
+.fcard{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:background .35s,border-color .35s;}
+.ficon{width:40px;height:40px;border-radius:10px;background:var(--ficon);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;transition:background .35s;}
+.ftitle{font-weight:600;font-size:.86rem;color:var(--ink);margin-bottom:.2rem;transition:color .35s;}
+.fdesc{font-size:.78rem;color:var(--muted);line-height:1.55;transition:color .35s;}
+.fquote{background:var(--qdark);border-left:4px solid var(--or);border-radius:16px;padding:1.6rem;transition:background .35s;}
+.fqtext{font-size:.92rem;color:rgba(245,242,235,.88);line-height:1.7;font-style:italic;margin-bottom:1rem;}
+.fqauthor{font-weight:600;font-size:.8rem;color:rgba(245,242,235,.9);}
+.fqrole{font-size:.72rem;color:rgba(245,242,235,.4);margin-top:.15rem;}
+
+/* HOW IT WORKS */
+.slist{display:flex;flex-direction:column;gap:.85rem;}
+.srow{display:flex;gap:.9rem;align-items:flex-start;padding:1.05rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:background .35s,border-color .35s;}
+.scirc{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:rgba(255,107,26,.1);border:2px solid rgba(255,107,26,.28);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--or);}
+.semoji{font-size:1.1rem;display:block;margin-bottom:.25rem;}
+.stitle{font-weight:600;font-size:.85rem;color:var(--ink);margin-bottom:.2rem;transition:color .35s;}
+.sdesc{font-size:.78rem;color:var(--muted);line-height:1.55;transition:color .35s;}
+
+/* WHO */
+.who{background:var(--bg2);}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.05rem .95rem;-webkit-tap-highlight-color:transparent;transition:background .35s,border-color .35s,transform .15s;}
+.ccard:active{transform:scale(.97);}
+.cemoji{font-size:1.45rem;margin-bottom:.45rem;display:block;}
+.cname{font-weight:600;font-size:.83rem;color:var(--ink);margin-bottom:.18rem;transition:color .35s;}
+.cdesc{font-size:.72rem;color:var(--muted);line-height:1.5;transition:color .35s;}
+
+/* INVESTORS */
+.invsec{background:var(--darkbg);transition:background .35s;}
+.invsec .slabel{color:var(--gold);}
+.invsec h2{color:var(--darktext);}
+.invsec .ssub{color:var(--darkmuted);}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem;}
+.icard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.1rem .9rem;text-align:center;-webkit-tap-highlight-color:transparent;transition:background .2s;}
+.icard:active{background:rgba(255,255,255,.09);}
+.iav{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--gold));margin:0 auto .65rem;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:.85rem;}
+.iname{font-weight:600;font-size:.8rem;color:var(--darktext);margin-bottom:.18rem;}
+.irole{font-size:.68rem;color:var(--darkmuted);line-height:1.4;}
+.icta{background:rgba(255,107,26,.14);border:1px solid rgba(255,107,26,.32);border-radius:14px;padding:1.2rem;text-align:center;}
+.icta p{font-size:.8rem;color:rgba(245,242,235,.65);margin-bottom:.9rem;line-height:1.55;}
+
+/* STARTUPS */
+.sclist{display:flex;flex-direction:column;gap:.9rem;}
+.sccard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.2rem;transition:background .35s,border-color .35s;}
+.schead{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;}
+.sclogo{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;}
+.scn{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);transition:color .35s;}
+.sctag{display:inline-block;background:rgba(255,107,26,.1);color:var(--or);font-size:.64rem;font-weight:600;padding:.13rem .5rem;border-radius:2rem;margin-top:.18rem;letter-spacing:.03em;}
+.scdesc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.85rem;transition:color .35s;}
+.scfoot{display:flex;align-items:center;justify-content:space-between;padding-top:.75rem;border-top:1px solid var(--border);transition:border-color .35s;}
+.sccity{font-size:.73rem;color:var(--muted);transition:color .35s;}
+.scask{font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;color:var(--grn);}
+
+/* KAROSTARTUP */
+.kssec{background:var(--bg2);}
+.ksnums{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.4rem;}
+.ksnum{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;transition:background .35s,border-color .35s;}
+.ksbig{font-family:'Syne',sans-serif;font-weight:800;font-size:1.55rem;color:var(--or);letter-spacing:-.02em;}
+.kslbl{font-size:.72rem;color:var(--muted);margin-top:.18rem;transition:color .35s;}
+.ksq{background:var(--qdark);border-radius:16px;padding:1.6rem;position:relative;overflow:hidden;transition:background .35s;}
+.ksq::before{content:'"';position:absolute;top:-1.8rem;left:.8rem;font-size:7rem;font-family:'Syne',sans-serif;color:rgba(255,107,26,.1);line-height:1;pointer-events:none;}
+.ksqtext{font-size:.88rem;color:rgba(245,242,235,.85);line-height:1.72;font-style:italic;margin-bottom:1.1rem;position:relative;z-index:1;}
+.kstags{display:flex;flex-wrap:wrap;gap:.38rem;position:relative;z-index:1;}
+.kstag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);color:rgba(245,242,235,.6);font-size:.7rem;padding:.22rem .65rem;border-radius:2rem;}
+
+/* CTA */
+.ctawrap{padding:0 1rem 3rem;}
+.ctabox{background:linear-gradient(135deg,var(--or) 0%,var(--gold) 100%);border-radius:22px;padding:2.8rem 1.4rem;text-align:center;position:relative;overflow:hidden;}
+.ctabox::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:38px 38px;pointer-events:none;}
+.ctain{position:relative;z-index:1;}
+.ctabox h2{color:#fff;margin-bottom:.7rem;font-size:clamp(1.45rem,5vw,2.1rem);}
+.ctabox p{color:rgba(255,255,255,.82);font-size:.9rem;margin-bottom:1.7rem;line-height:1.65;}
+.ctabtns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;}
+.btnw{display:inline-block;background:#fff;color:var(--or);padding:.72rem 1.5rem;border-radius:2rem;font-weight:700;font-size:.86rem;box-shadow:0 4px 14px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent;transition:transform .15s;white-space:nowrap;}
+.btnw:active{transform:scale(.96);}
+.btnbw{display:inline-block;background:transparent;color:#fff;padding:.72rem 1.5rem;border-radius:2rem;font-weight:500;font-size:.86rem;border:2px solid rgba(255,255,255,.55);-webkit-tap-highlight-color:transparent;transition:background .2s;white-space:nowrap;}
+.btnbw:active{background:rgba(255,255,255,.15);}
+
+/* FOOTER */
+footer{background:var(--darkbg);padding:2.2rem 1.25rem;transition:background .35s;}
+.flogo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--darktext);margin-bottom:1.1rem;}
+.flogo span{color:var(--or);}
+.flinks{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;margin-bottom:1.3rem;}
+.flinks a{color:rgba(245,242,235,.48);font-size:.8rem;transition:color .2s;}
+.flinks a:active{color:var(--darktext);}
+.fcopy{font-size:.72rem;color:rgba(245,242,235,.28);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ── REALME / POCO / SMALL ANDROID (max 420px) ── */
+@media (max-width:420px){
+  nav{padding:.7rem 1rem;gap:.5rem;}
+  .logo{font-size:1.1rem;}
+  .tlabel{display:none;}
+  .tbtn{padding:.32rem .55rem;gap:.28rem;}
+  .abtn{padding:.42rem .85rem;font-size:.76rem;}
+  .hero{padding:2rem 1rem 1.5rem;}
+  .badge{font-size:.62rem;padding:.24rem .7rem;margin-bottom:1rem;}
+  h1{font-size:1.75rem;margin-bottom:.9rem;}
+  .hsub{font-size:.84rem;margin-bottom:1.4rem;line-height:1.65;}
+  .hbtns{flex-direction:column;gap:.6rem;}
+  .btnp,.btng{width:100%;justify-content:center;padding:.8rem 1rem;font-size:.88rem;}
+  .hstats{gap:0;justify-content:space-between;}
+  .snum{font-size:1.3rem;}
+  .slbl{font-size:.65rem;}
+  .pcard{margin:1.4rem 1rem 0;padding:1rem;border-radius:14px;}
+  .pr{padding:.55rem .6rem;gap:.6rem;}
+  .pricon{width:30px;height:30px;font-size:.9rem;}
+  .prname{font-size:.75rem;}
+  .prcat{font-size:.65rem;}
+  .prask{font-size:.72rem;}
+  section{padding:2.5rem 1rem;}
+  h2{font-size:1.4rem;}
+  .ssub{font-size:.84rem;margin-bottom:1.4rem;}
+  .fcard{padding:.85rem .9rem;gap:.75rem;}
+  .ficon{width:36px;height:36px;font-size:1rem;}
+  .ftitle{font-size:.82rem;}
+  .fdesc{font-size:.75rem;}
+  .fquote{padding:1.3rem;}
+  .fqtext{font-size:.84rem;}
+  .cgrid{grid-template-columns:1fr 1fr;gap:.65rem;}
+  .ccard{padding:.9rem .75rem;}
+  .cemoji{font-size:1.3rem;margin-bottom:.35rem;}
+  .cname{font-size:.78rem;}
+  .cdesc{font-size:.68rem;}
+  .igrid{grid-template-columns:1fr 1fr;gap:.65rem;}
+  .icard{padding:.9rem .7rem;}
+  .iav{width:40px;height:40px;font-size:.78rem;}
+  .iname{font-size:.75rem;}
+  .irole{font-size:.64rem;}
+  .icta{padding:1rem;}
+  .icta p{font-size:.75rem;}
+  .sccard{padding:1rem;}
+  .sclogo{width:38px;height:38px;font-size:1.15rem;}
+  .scn{font-size:.84rem;}
+  .scdesc{font-size:.76rem;}
+  .sccity,.scask{font-size:.68rem;}
+  .srow{padding:.9rem;gap:.75rem;}
+  .scirc{width:34px;height:34px;font-size:.76rem;}
+  .stitle{font-size:.82rem;}
+  .sdesc{font-size:.75rem;}
+  .ksnums{grid-template-columns:1fr 1fr;gap:.65rem;}
+  .ksnum{padding:.85rem;}
+  .ksbig{font-size:1.3rem;}
+  .kslbl{font-size:.67rem;}
+  .ksq{padding:1.3rem;}
+  .ksqtext{font-size:.82rem;}
+  .ctawrap{padding:0 .75rem 2.5rem;}
+  .ctabox{padding:2.2rem 1.1rem;border-radius:18px;}
+  .ctabox h2{font-size:1.35rem;}
+  .ctabox p{font-size:.84rem;margin-bottom:1.4rem;}
+  .ctabtns{flex-direction:column;align-items:center;gap:.6rem;}
+  .btnw,.btnbw{width:100%;max-width:260px;text-align:center;padding:.78rem 1rem;}
+  footer{padding:1.8rem 1rem;}
+  .flogo{font-size:1rem;}
+  .flinks{gap:.5rem 1rem;}
+  .flinks a{font-size:.75rem;}
+}
+
+/* ── TABLET ── */
+@media (min-width:640px){
+  nav{padding:.9rem 2rem;}
+  .hero{padding:3.5rem 2rem 2.5rem;}
+  .pcard{margin:2rem 2rem 0;}
+  section{padding:4rem 2rem;}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;}
+  .cgrid{grid-template-columns:repeat(3,1fr);}
+  .igrid{grid-template-columns:repeat(3,1fr);}
+  .icta{grid-column:span 3;}
+  .sclist{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .ksnums{grid-template-columns:repeat(4,1fr);}
+  .slist{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .ctawrap{padding:0 2rem 4rem;}
+  footer{padding:2.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem;}
+  .flogo{margin-bottom:0;}
+}
+
+/* ── DESKTOP ── */
+@media (min-width:900px){
+  nav{padding:1rem 3.5rem;}
+  .hero{padding:4.5rem 3.5rem 3rem;}
+  .hinner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1060px;margin:0 auto;}
+  .pcard{margin:0;max-width:none;}
+  section{padding:5rem 3.5rem;}
+  .sclist{grid-template-columns:repeat(3,1fr);}
+  .slist{grid-template-columns:repeat(4,1fr);}
+  .igrid{grid-template-columns:repeat(4,1fr);}
+  .icta{grid-column:span 4;}
+  .ctawrap{padding:0 3.5rem 5rem;}
+  footer{padding:2.5rem 3.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Karo<span>Pitch</span><span class="ldot"></span></div>
+  <div class="nav-right">
+    <button class="tbtn" id="tbtn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span class="ticon" id="ticon">🌙</span>
+      <span class="tlabel" id="tlabel">Dark</span>
+      <div class="tpill"></div>
+    </button>
+    <a href="#apply" class="abtn">Apply Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hblob"></div>
+  <div class="hgrid"></div>
+  <div class="hinner">
+    <div class="hcontent">
+      <div class="badge">🇮🇳 Launching Across Bharat 2025</div>
+      <h1>Pitch Your Startup to India's <em>Top Investors</em></h1>
+      <p class="hsub">Karo Pitch is a curated platform where early-stage founders from Tier-2, Tier-3 cities and beyond can present their businesses directly to angel investors and VCs — no connections needed.</p>
+      <div class="hbtns">
+        <a href="#apply" class="btnp">🚀 Apply to Pitch</a>
+        <a href="#startups" class="btng">Explore Startups →</a>
+      </div>
+      <div class="hstats">
+        <div><div class="snum">500<span>+</span></div><div class="slbl">Founders Applied</div></div>
+        <div><div class="snum">80<span>+</span></div><div class="slbl">Active Investors</div></div>
+        <div><div class="snum">₹12<span>Cr+</span></div><div class="slbl">Funding Facilitated</div></div>
+      </div>
+    </div>
+    <!-- Desktop pitch card (inside grid) -->
+    <div class="pcard" id="deskcard" style="display:none;">
+      <div class="pchead"><span class="pctitle">Live Pitch Session</span><span class="livepill"><span class="livedot"></span> Live Now</span></div>
+      <div class="prows">
+        <div class="pr"><div class="pricon" style="background:#fff3ec;">☕</div><div><div class="prname">BrewBox India</div><div class="prcat">D2C · Patna, Bihar</div></div><div class="prask">₹50L</div></div>
+        <div class="pr"><div class="pricon" style="background:#ecfff4;">🌾</div><div><div class="prname">AgriLink</div><div class="prcat">AgriTech · Nashik</div></div><div class="prask">₹1.2Cr</div></div>
+        <div class="pr"><div class="pricon" style="background:#f0ecff;">📦</div><div><div class="prname">Pakka Deals</div><div class="prcat">MSME · Surat, GJ</div></div><div class="prask">₹80L</div></div>
+        <div class="pr"><div class="pricon" style="background:#fff8ec;">🏥</div><div><div class="prname">NearDoc</div><div class="prcat">HealthTech · Lucknow</div></div><div class="prask">₹2Cr</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile pitch card -->
+<div class="pcard" id="mobcard">
+  <div class="pchead"><span class="pctitle">Live Pitch Session</span><span class="livepill"><span class="livedot"></span> Live Now</span></div>
+  <div class="prows">
+    <div class="pr"><div class="pricon" style="background:#fff3ec;">☕</div><div><div class="prname">BrewBox India</div><div class="prcat">D2C · Patna, Bihar</div></div><div class="prask">₹50L</div></div>
+    <div class="pr"><div class="pricon" style="background:#ecfff4;">🌾</div><div><div class="prname">AgriLink</div><div class="prcat">AgriTech · Nashik</div></div><div class="prask">₹1.2Cr</div></div>
+    <div class="pr"><div class="pricon" style="background:#f0ecff;">📦</div><div><div class="prname">Pakka Deals</div><div class="prcat">MSME · Surat, GJ</div></div><div class="prask">₹80L</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <span class="slabel">Our Mission</span>
+  <h2>Funding Shouldn't Depend on Which City You're From</h2>
+  <p class="ssub">Thousands of passionate founders build real businesses across India's heartland — but the startup ecosystem remains concentrated in metros. Karo Pitch bridges this gap.</p>
+  <div class="fgrid">
+    <div class="fcard"><div class="ficon">🎯</div><div><div class="ftitle">Curated Pitch Events</div><div class="fdesc">Selected founders get a structured slot to pitch in front of screened investors — like a closed-room investor demo day.</div></div></div>
+    <div class="fcard"><div class="ficon">🤝</div><div><div class="ftitle">Investor-Founder Matching</div><div class="fdesc">We match startups with investors by sector, stage, and geography to ensure every pitch reaches the right ears.</div></div></div>
+    <div class="fcard"><div class="ficon">🗺️</div><div><div class="ftitle">Built for Bharat</div><div class="fdesc">From Lucknow to Ludhiana, Coimbatore to Cuttack — we source and support founders from every corner of India.</div></div></div>
+    <div class="fcard"><div class="ficon">📈</div><div><div class="ftitle">Beyond the Pitch</div><div class="fdesc">Mentorship, media coverage, and community support from the KaroStartup ecosystem continues well after your pitch.</div></div></div>
+  </div>
+  <div class="fquote">
+    <p class="fqtext">"India's next unicorn isn't going to come only from Bangalore. It'll come from a founder with grit, a real problem, and the right opportunity. Karo Pitch is that opportunity."</p>
+    <div class="fqauthor">Team KaroStartup</div>
+    <div class="fqrole">Founders of Karo Pitch</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="reveal">
+  <span class="slabel">Process</span>
+  <h2>From Idea to Investor in 4 Steps</h2>
+  <p class="ssub">A transparent, founder-friendly process designed to give every startup a fair shot at funding.</p>
+  <div class="slist">
+    <div class="srow"><div class="scirc">01</div><div><span class="semoji">📋</span><div class="stitle">Apply with Your Pitch Deck</div><div class="sdesc">Fill out a quick form and submit your deck. No complications — just your vision and business model.</div></div></div>
+    <div class="srow"><div class="scirc">02</div><div><span class="semoji">🔍</span><div class="stitle">Get Shortlisted by KaroStartup</div><div class="sdesc">Our team reviews every application. Selected startups are personally notified and guided through next steps.</div></div></div>
+    <div class="srow"><div class="scirc">03</div><div><span class="semoji">🎤</span><div class="stitle">Pitch Live to Investors</div><div class="sdesc">Present your startup in a structured session in front of active angels and VCs genuinely looking to invest.</div></div></div>
+    <div class="srow"><div class="scirc">04</div><div><span class="semoji">🚀</span><div class="stitle">Raise Funding & Scale</div><div class="sdesc">Connect directly with interested investors, close deals, and scale your business with capital and mentorship.</div></div></div>
+  </div>
+</section>
+
+<!-- WHO CAN APPLY -->
+<section id="apply" class="who reveal">
+  <span class="slabel">Categories</span>
+  <h2>Who Can Apply to Karo Pitch?</h2>
+  <p class="ssub">If you're building a real business solving a real problem, Karo Pitch is for you — regardless of your city or stage.</p>
+  <div class="cgrid">
+    <div class="ccard"><span class="cemoji">🛍️</span><div class="cname">D2C Brands</div><div class="cdesc">Consumer brands selling directly to customers nationwide.</div></div>
+    <div class="ccard"><span class="cemoji">🏭</span><div class="cname">Manufacturing</div><div class="cdesc">Made-in-India manufacturers ready to modernize and scale.</div></div>
+    <div class="ccard"><span class="cemoji">📱</span><div class="cname">Tech Startups</div><div class="cdesc">SaaS, mobile apps, AI tools solving real problems.</div></div>
+    <div class="ccard"><span class="cemoji">🏪</span><div class="cname">MSMEs</div><div class="cdesc">Small businesses ready for structured investment and growth.</div></div>
+    <div class="ccard"><span class="cemoji">🌿</span><div class="cname">Consumer Startups</div><div class="cdesc">Food, lifestyle, wellness, and marketplace businesses.</div></div>
+    <div class="ccard"><span class="cemoji">🇮🇳</span><div class="cname">Bharat-Focused</div><div class="cdesc">Startups solving problems for rural and Tier-3 India.</div></div>
+  </div>
+</section>
+
+<!-- INVESTORS -->
+<section id="investors" class="invsec reveal">
+  <span class="slabel">Investors</span>
+  <h2>Meet Investors Looking for the Next Big Startup</h2>
+  <p class="ssub">Our growing network of angels, family offices, and early-stage VCs are actively scouting India's hidden gems.</p>
+  <div class="igrid">
+    <div class="icard"><div class="iav">AR</div><div class="iname">Ananya Reddy</div><div class="irole">Angel Investor · Hyderabad</div></div>
+    <div class="icard"><div class="iav">RS</div><div class="iname">Rohit Shah</div><div class="irole">Partner, Bharat Ventures</div></div>
+    <div class="icard"><div class="iav">PM</div><div class="iname">Priya Malhotra</div><div class="irole">Angel · Consumer & D2C</div></div>
+    <div class="icard"><div class="iav">VK</div><div class="iname">Vijay Kumar</div><div class="irole">Family Office · Tier-2 Focus</div></div>
+    <div class="icta">
+      <p>Are you an investor looking for high-potential early-stage startups from across India?</p>
+      <a href="#" class="btnp">Partner as Investor →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STARTUPS -->
+<section id="startups" class="reveal">
+  <span class="slabel">Featured</span>
+  <h2>Startups That Pitched on Karo Pitch</h2>
+  <p class="ssub">Real businesses, real founders, real funding conversations from across India.</p>
+  <div class="sclist">
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#fff3ec;">☕</div><div><div class="scn">BrewBox India</div><span class="sctag">D2C · Food & Bev</span></div></div><p class="scdesc">Premium regional coffee from small-batch Coorg farmers, delivered directly to doorsteps across India.</p><div class="scfoot"><span class="sccity">📍 Patna, Bihar</span><span class="scask">Seeking ₹50L</span></div></div>
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#ecfff4;">🌾</div><div><div class="scn">AgriLink</div><span class="sctag">AgriTech · B2B</span></div></div><p class="scdesc">Connecting smallholder farmers directly to restaurant chains — cutting 3 middlemen and doubling farmer income.</p><div class="scfoot"><span class="sccity">📍 Nashik, Maharashtra</span><span class="scask">Seeking ₹1.2Cr</span></div></div>
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#f0ecff;">📦</div><div><div class="scn">Pakka Deals</div><span class="sctag">MSME Tech · SaaS</span></div></div><p class="scdesc">WhatsApp-native billing and inventory for kirana owners — digital payments and GST compliance, offline-first.</p><div class="scfoot"><span class="sccity">📍 Surat, Gujarat</span><span class="scask">Seeking ₹80L</span></div></div>
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#fff8ec;">🏺</div><div><div class="scn">Mitti Crafts</div><span class="sctag">D2C · Handicrafts</span></div></div><p class="scdesc">Reviving traditional Indian pottery by connecting 200+ artisans to global buyers through curated e-commerce.</p><div class="scfoot"><span class="sccity">📍 Jaipur, Rajasthan</span><span class="scask">Seeking ₹40L</span></div></div>
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#ecf8ff;">🏥</div><div><div class="scn">NearDoc</div><span class="sctag">HealthTech · Consumer</span></div></div><p class="scdesc">Teleconsultation in Hindi and 6 regional languages, connecting rural patients with doctors in under 10 minutes.</p><div class="scfoot"><span class="sccity">📍 Lucknow, U.P.</span><span class="scask">Seeking ₹2Cr</span></div></div>
+    <div class="sccard"><div class="schead"><div class="sclogo" style="background:#f0fff4;">⚡</div><div><div class="scn">SolarKaro</div><span class="sctag">CleanTech</span></div></div><p class="scdesc">Rooftop solar with zero down payment via UPI EMI, targeting Tier-3 towns where grid power is unreliable.</p><div class="scfoot"><span class="sccity">📍 Nagpur, Maharashtra</span><span class="scask">Seeking ₹3Cr</span></div></div>
+  </div>
+</section>
+
+<!-- KAROSTARTUP -->
+<section class="kssec reveal">
+  <span class="slabel">Our Roots</span>
+  <h2>Powered by KaroStartup — India's Startup Storytelling Platform</h2>
+  <p class="ssub">Karo Pitch is built on 5 years of trust, a community of thousands of founders, and a deep commitment to making entrepreneurship accessible to every Indian.</p>
+  <div class="ksnums">
+    <div class="ksnum"><div class="ksbig">5K+</div><div class="kslbl">Startup Stories Published</div></div>
+    <div class="ksnum"><div class="ksbig">2L+</div><div class="kslbl">Founders in Community</div></div>
+    <div class="ksnum"><div class="ksbig">5 Yrs</div><div class="kslbl">Building for Bharat</div></div>
+    <div class="ksnum"><div class="ksbig">28+</div><div class="kslbl">States Covered</div></div>
+  </div>
+  <div class="ksq">
+    <p class="ksqtext">"We've spent 5 years documenting the struggles and triumphs of India's unsung entrepreneurs. Now we're taking the next step — giving them a stage, an audience, and a real shot at funding."</p>
+    <div class="kstags">
+      <span class="kstag">Instagram</span>
+      <span class="kstag">YouTube</span>
+      <span class="kstag">LinkedIn</span>
+      <span class="kstag">Twitter / X</span>
+      <span class="kstag">karostartup.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="ctawrap reveal">
+  <div class="ctabox">
+    <div class="ctain">
+      <h2>Ready to Pitch Your Startup?</h2>
+      <p>Join hundreds of founders who've taken the leap. Your city doesn't define your potential — your idea does.</p>
+      <div class="ctabtns">
+        <a href="#" class="btnw">🚀 Apply Now</a>
+        <a href="#" class="btnbw">Partner With Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Karo<span>Pitch</span></div>
+  <div class="flinks">
+    <a href="#">About</a>
+    <a href="#">Apply</a>
+    <a href="#">Investors</a>
+    <a href="https://www.instagram.com/karopitch/" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/company/karo-startup/" target="_blank">LinkedIn</a>
+    <a href="mailto:business@karostartup.com">Contact</a>
+  </div>
+  <div class="fcopy">© 2025 KaroStartup. All rights reserved.</div>
+</footer>
+
+<script>
+function toggleTheme(){
+  var html=document.documentElement;
+  var dark=html.getAttribute('data-theme')==='dark';
+  var next=dark?'light':'dark';
+  html.setAttribute('data-theme',next);
+  try{localStorage.setItem('kp-theme',next);}catch(e){}
+  document.getElementById('ticon').textContent=next==='dark'?'☀️':'🌙';
+  document.getElementById('tlabel').textContent=next==='dark'?'Light':'Dark';
+  document.getElementById('themeMetaTag').setAttribute('content',next==='dark'?'#0f0f14':'#ffffff');
+}
+
+(function(){
+  var saved='light';
+  try{saved=localStorage.getItem('kp-theme')||'light';}catch(e){}
+  document.documentElement.setAttribute('data-theme',saved);
+  if(saved==='dark'){
+    document.getElementById('ticon').textContent='☀️';
+    document.getElementById('tlabel').textContent='Light';
+    document.getElementById('themeMetaTag').setAttribute('content','#0f0f14');
+  }
+})();
+
+function handleResize(){
+  var wide=window.innerWidth>=900;
+  document.getElementById('deskcard').style.display=wide?'block':'none';
+  document.getElementById('mobcard').style.display=wide?'none':'block';
+}
+handleResize();
+window.addEventListener('resize',handleResize);
+
+var reveals=document.querySelectorAll('.reveal');
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.08});
+reveals.forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
